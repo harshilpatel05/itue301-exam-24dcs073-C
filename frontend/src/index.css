@@ -1,0 +1,277 @@
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --ink: #09090b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --cobalt: #2541ff;
+  --cobalt-soft: #eef2ff;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sp-page-transition {
+  animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes textSwap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sp-text-swap {
+  display: inline-block;
+  animation: textSwap 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sp-toast {
+  animation: toastEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes matrixFold {
+  0%, 100% {
+    transform: scale(0.25) rotateX(75deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.sp-matrix-cell {
+  width: 10px;
+  height: 10px;
+  animation: matrixFold 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.sp-receipt-jagged {
+  background: #ffffff;
+  clip-path: polygon(
+    0% 10px, 4% 0%, 8% 10px, 12% 0%, 16% 10px, 20% 0%, 24% 10px, 28% 0%, 32% 10px, 36% 0%, 40% 10px, 44% 0%, 48% 10px, 52% 0%, 56% 10px, 60% 0%, 64% 10px, 68% 0%, 72% 10px, 76% 0%, 80% 10px, 84% 0%, 88% 10px, 92% 0%, 96% 10px, 100% 0%,
+    100% calc(100% - 10px), 96% 100%, 92% calc(100% - 10px), 88% 100%, 84% calc(100% - 10px), 80% 100%, 76% calc(100% - 10px), 72% 100%, 68% calc(100% - 10px), 64% 100%, 60% calc(100% - 10px), 56% 100%, 52% calc(100% - 10px), 48% 100%, 44% calc(100% - 10px), 40% 100%, 36% calc(100% - 10px), 32% 100%, 28% calc(100% - 10px), 24% 100%, 20% calc(100% - 10px), 16% 100%, 12% calc(100% - 10px), 8% 100%, 4% calc(100% - 10px), 0% 100%
+  );
+}
+
+.sp-dot-matrix {
+  position: relative;
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(9, 9, 11, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.sp-dot-matrix::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(#2541ff 1px, transparent 1px),
+    radial-gradient(circle 85px at var(--mx, -999px) var(--my, -999px), rgba(37, 65, 255, 0.12), transparent 100%);
+  background-size: 20px 20px, 100% 100%;
+  -webkit-mask-image: radial-gradient(circle 85px at var(--mx, -999px) var(--my, -999px), #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle 85px at var(--mx, -999px) var(--my, -999px), #000 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sp-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.sp-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+a {
+  transition: color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+}
+
+a:hover {
+  opacity: 0.78;
+}
+
+.sp-btn-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ink);
+  color: #ffffff;
+  border: 1px solid var(--ink);
+  padding: 10px 18px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px var(--cobalt);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease;
+}
+
+@keyframes buttonSheen {
+  0% {
+    left: -120%;
+  }
+  100% {
+    left: 140%;
+  }
+}
+
+.sp-btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.sp-btn-primary:hover:not(:disabled)::after {
+  animation: buttonSheen 1.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.sp-btn-primary:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px var(--cobalt);
+}
+
+.sp-btn-primary:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--cobalt);
+}
+
+.sp-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sp-btn-secondary {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px #cbd5e1;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.sp-btn-secondary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(37, 65, 255, 0.14), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.sp-btn-secondary:hover::after {
+  animation: buttonSheen 1.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.sp-btn-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px #cbd5e1;
+}
+
+.sp-btn-secondary:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px #cbd5e1;
+}
+
+.sp-card {
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--cobalt);
+  animation: cardEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+.sp-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px var(--cobalt);
+}
+
+.sp-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sp-input:focus {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 2px var(--cobalt-soft);
+}
